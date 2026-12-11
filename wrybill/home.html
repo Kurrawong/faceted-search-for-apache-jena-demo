@@ -240,7 +240,7 @@ FILTER (?wkt within the bounding box)</code>
   </figure>
   <ul>
     <li>Fuseki's median is lower on 7 of 15 tasks and its 95th percentile on 7 of 15.</li>
-    <li>QLever's slow tasks: RDF export (median 25.6 s), feature facets with no words (1.2 s), and address search with no words over a large box (10.7 s for all of Australia, 15 million addresses).</li>
+    <li>QLever's largest gaps: the RDF of 15 SA1s to draw their outlines, 4 ms against 25.6 s; the address count when the map opens on Australia with no search text, 462 ms against 10.7 s for 15 million addresses; facet counts with no search text, 75 ms against 2.7 s. Lucene counts matches from its index; QLever produces each match to count it.</li>
     <li>QLever is faster on area statistics.</li>
     <li>With 4 clients, Fuseki answers 134 calls a second and QLever 1.9.</li>
     <li>QLever needs 68 generated queries and 7 materialised views for these tasks; Fuseki one stored query per task.</li>
