@@ -59,8 +59,9 @@ seed := compose + " -f compose/compose.seed.yaml"
 # close the open class card (Done), Import config.ttl in place of Open config.ttl, and a
 # Search intro that says a hit is one Lucene document and facet counts come from luc:facet.
 # Site data in browser storage is kept per base path, and a site with lucene.fixed offers only
-# Jena-Lucene search whatever source the browser stored.
-wrybill_rev := "d9878f58d392e81e34355e523e9b7aeb13d6d0e5"
+# Jena-Lucene search whatever source the browser stored. The SPARQL popover shows a string
+# argument that holds JSON, such as a facet list or a CQL2 filter, laid out and highlighted.
+wrybill_rev := "d136127c9e304d358b98f3c63d95d277b983966f"
 # sqlib's runtime packages, @sparql-query-lib/runtime and runtime-oxigraph, which wrybill links
 # from ../sqlib, are built from sqlib main at this commit, which has the runtime that runs a
 # library's exported updates (sqlib#232) and reads format-version-2 bundles. They are not on npm
