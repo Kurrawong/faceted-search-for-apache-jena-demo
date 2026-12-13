@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Delete every index definition from the index-config library's store.
 
-Finds the library by slug, takes its default backend (the Oxigraph store that
-load_library.py creates) and runs `CLEAR ALL` on it through sqlib's
+Finds the Oxigraph store that load_library.py creates, by the backend name in
+library.json, and runs `CLEAR ALL` on it through sqlib's
 POST /sparql. examples/books.calls.json and examples/refusals.calls.json
 expect an empty store, so a second run against a store that keeps its data
 starts with this.
@@ -11,10 +11,11 @@ A read-only sqlib (SQLIB_READ_ONLY=true) runs it too: read-only refuses writes
 to sqlib's own libraries, queries and backends, not updates that a backend's
 store accepts.
 
-Usage: clear_definitions.py [--url http://localhost:3240] [--slug index-config]
+Usage: clear_definitions.py [--url http://localhost:3240]
 """
 import argparse
 import json
+import pathlib
 import sys
 import urllib.error
 import urllib.request
@@ -35,15 +36,16 @@ def call(base, method, path, body=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://localhost:3240")
-    parser.add_argument("--slug", default="index-config")
     args = parser.parse_args()
     base = args.url.rstrip("/")
-    library = next((entry for entry in call(base, "GET", "/libraries") if entry.get("slug") == args.slug), None)
-    if library is None or not library.get("defaultBackend"):
-        sys.exit(f"no library with slug {args.slug!r} and a default backend at {base}; load it first")
+    manifest = pathlib.Path(__file__).resolve().parent.parent / "library.json"
+    name = json.loads(manifest.read_text())["backend"]["name"]
+    store = next((b for b in call(base, "GET", "/backends") if b.get("name") == name), None)
+    if store is None:
+        sys.exit(f"no backend named {name!r} at {base}; load the library first")
     # Fixed text with no values, so there is nothing to pass as a parameter.
-    call(base, "POST", "/sparql", {"query": "CLEAR ALL", "backendId": library["defaultBackend"]})
-    print(f"cleared {library['defaultBackend']}")
+    call(base, "POST", "/sparql", {"query": "CLEAR ALL", "backendId": store["id"]})
+    print(f"cleared {store['id']}")
 
 
 if __name__ == "__main__":

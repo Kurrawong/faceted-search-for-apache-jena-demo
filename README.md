@@ -49,7 +49,7 @@ The site is one website with one header on every page:
 | --- | --- |
 | Fuseki UI | http://localhost:8180/fuseki/ |
 | SPARQL query | http://localhost:8180/birds/sparql |
-| sqlib API, and MCP at `/sqlib/mcp/luc`, `/sqlib/mcp/luc-raw` and `/sqlib/mcp/index-config` | http://localhost:8180/sqlib/ |
+| sqlib API, and MCP at `/sqlib/mcp/luc` (search and index design) and `/sqlib/mcp/luc-raw` (example queries) | http://localhost:8180/sqlib/ |
 
 Each page's path names it, and its state, such as a query's arguments, the search text and filters, the scheme in Reference data or the index being configured, is in the address, so back, reload and a copied link return to it. The fork's search app (`/demo`) is not served, and `/start/` redirects to `/`. wrybill's [docs/site.md](https://github.com/recalcitrantsupplant/wrybill/blob/main/docs/site.md) describes the site settings in [wrybill/wrybill.json](wrybill/wrybill.json).
 
@@ -66,7 +66,7 @@ The fork's demo image is pinned to `sha-ff15690`, the first with sideways facet 
 
 `just test` leaves out two index-config tests, `check-rules` and `export-test`, because they register a backend or a data graph in sqlib, which a read-only sqlib refuses; `export-test` also needs its own Fuseki. `just -f index-config/justfile all` runs `export-test` with index-config's own containers.
 
-The index-config MCP tools at `/sqlib/mcp/index-config` work against the local stack: read-only sqlib refuses writes to its own libraries, queries and backends, and still runs updates on a backend whose store accepts them, here the library's Oxigraph store. `just test` empties that store. The hosted example leaves the index-config library out, so that nothing in it accepts a write: it loads only the two query libraries, and the site leaves out the index-config MCP path on Docs when the library is absent; the Index configuration link stays, because the index builder runs the library from `index-config.bundle.json` in the browser and needs nothing from sqlib.
+`just up` loads the index-config queries into the `luc` library, so one MCP endpoint, `/sqlib/mcp/luc`, serves the search tools and the index-config tools. Each index-config query names the library's Oxigraph store as its own default backend, which sqlib prefers to the library's default, the birds Fuseki; each is tagged `index-config`, and the `luc` loader leaves queries with that tag in place. The index-config tools work against the local stack: read-only sqlib refuses writes to its own libraries, queries and backends, and still runs updates on a backend whose store accepts them, here the Oxigraph store. `just test` empties that store. The Index configuration page needs nothing from sqlib, because the index builder runs the library from `index-config.bundle.json` in the browser.
 
 ### Where each feature is shown
 

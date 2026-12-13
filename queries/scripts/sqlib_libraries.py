@@ -49,7 +49,8 @@ LIBRARIES = [
         "dir": "parameterised",
         "name": "Kurrawong jena search: parameterised",
         "slug": "luc",
-        "description": "The same kinds of query as luc-raw, with every value a parameter.",
+        "description": "The same kinds of query as luc-raw, with every value a parameter, "
+                       "and the index-config tools that build, check and export an index definition.",
     },
 ]
 
@@ -133,7 +134,10 @@ def find_or_create_library(sqlib, lib, backend_id):
                          {"name": lib["name"], "description": lib["description"]})["id"]
     request("PUT", f"{sqlib}/libraries/{q(lib_id)}",
             {"name": lib["name"], "description": lib["description"], "slug": lib["slug"],
-             "publishAll": True, "defaultBackend": backend_id})
+             # Every query here carries a tool object, so publishAll is not needed. It stays
+             # off because index-config/scripts/load_library.py adds rule-check queries to luc
+             # that are not tools.
+             "publishAll": False, "defaultBackend": backend_id})
     return lib_id
 
 
@@ -174,7 +178,11 @@ def load(args):
                                       "comment": "Loaded from jena-lucene-demo queries/" + lib["dir"]}})
             if existing is not None:
                 updated += 1
-        removed = sorted(set(by_name) - {x["name"] for x in library_queries(lib)})
+        # index-config/scripts/load_library.py loads the index-design queries into the luc
+        # library, tagged "index-config"; they are its own and stay.
+        kept_tags = {t["id"] for t in request("GET", f"{sqlib}/tags/") if t.get("name") == "index-config"}
+        removed = sorted(name for name in set(by_name) - {x["name"] for x in library_queries(lib)}
+                         if not kept_tags & set(by_name[name].get("tags") or []))
         for name in removed:
             request("DELETE", f"{sqlib}/queries/{q(by_name[name]['id'])}")
         print(f"{lib['slug']}: {created} created, {updated} updated, {unchanged} unchanged, "

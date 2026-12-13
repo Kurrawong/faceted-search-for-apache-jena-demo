@@ -32,7 +32,7 @@ Open http://localhost:3026/, connect to the endpoint above, and call `show-index
 
 | Tool | Does |
 | --- | --- |
-| The index-config tools | `put-index`, `add-shape`, `put-field`, `bind-field` and the others, with the descriptions and argument schemas sqlib publishes. Each call goes to sqlib's `/tools/index-config/{name}`. The `backendId`, `data` and `format` arguments are left out, so every call works on sqlib's own index-definition store, which the view reads |
+| The index-config tools | `put-index`, `add-shape`, `put-field`, `bind-field` and the others, with the descriptions and argument schemas sqlib publishes. Each call goes to sqlib's `/tools/{LIBRARY}/{name}`; the stack sets `LIBRARY` to `luc`, which holds the index-config queries beside the search queries, so the search tools are forwarded too. The `backendId`, `data` and `format` arguments are left out, so every call works on sqlib's own index-definition store, which the view reads |
 | `show-index-design` | Takes an index IRI. Returns the index's shapes, the fields and paths that feed them, the check breaches from `check-definition` and the whole `config.ttl` from `export-assembler`, as text and as structured content. Its `_meta.ui.resourceUri` names the view |
 
 An update that the library's checks refuse returns an error result with sqlib's refusal messages.

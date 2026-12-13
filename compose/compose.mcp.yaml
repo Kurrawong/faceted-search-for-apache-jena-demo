@@ -8,7 +8,7 @@ services:
     depends_on: [sqlib]
     environment:
       SQLIB_URL: http://sqlib:3000
-      LIBRARY: index-config
+      LIBRARY: luc
       PORT: "3000"
     ports:
       - "127.0.0.1:${INDEX_DESIGN_PORT:-3260}:3000"

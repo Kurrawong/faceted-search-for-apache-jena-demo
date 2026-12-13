@@ -2,7 +2,14 @@
 """Load index-config/library.json into a sqlib server through its REST API.
 
 Creates the library with its slug, a writable Oxigraph backend as the
-library's default backend, and one query per manifest entry. Each query gets
+library's default backend and each query's default backend, and one query per
+manifest entry. Every query is tagged "index-config".
+
+With --slug naming another library, such as luc, the queries go into that
+library, which must exist, so that one MCP endpoint serves both. The library's
+name, description and default backend are left as they are; each query still
+names the Oxigraph store as its own default backend, which sqlib prefers to the
+library's. Each query gets
 a new version carrying its `tool` object, so sqlib publishes it at
 /mcp/{slug} and /tools/{slug}/{name} after the server restarts.
 
@@ -20,8 +27,8 @@ Each tool's first call in the examples file (examples/books.calls.json) becomes
 the query's browser-default argument set, which a form on the tools, such as the
 demo site's Index configuration page, starts from.
 
-Usage: load_library.py [--url http://localhost:3240] [--manifest library.json] [--examples examples/books.calls.json]
-                       [--print-combined]
+Usage: load_library.py [--url http://localhost:3240] [--slug luc] [--manifest library.json]
+                       [--examples examples/books.calls.json] [--print-combined]
 """
 import argparse
 import json
@@ -133,6 +140,7 @@ def main():
     here = pathlib.Path(__file__).resolve().parent.parent
     parser.add_argument("--manifest", default=str(here / "library.json"))
     parser.add_argument("--examples", default=str(here / "examples" / "books.calls.json"))
+    parser.add_argument("--slug", help="the library to load into; default the manifest's slug")
     parser.add_argument("--print-combined", action="store_true",
                         help="print the combined check query and exit, without calling sqlib")
     args = parser.parse_args()
@@ -167,16 +175,23 @@ def main():
             return
 
     spec = manifest["library"]
+    slug = args.slug or spec["slug"]
+    own = slug == spec["slug"]
     library = next((entry for entry in items(call(base, "GET", "/libraries"))
-                    if entry.get("slug") == spec["slug"]), None)
+                    if entry.get("slug") == slug), None)
     if library is None:
+        if not own:
+            sys.exit(f"no library with slug {slug!r} at {base}; load it first")
         library = call(base, "POST", "/libraries",
                        {"name": spec["name"], "description": spec["description"]})
         print(f"created library {library['id']}")
     library_id = library["id"]
 
     backend_spec = manifest["backend"]
-    backend_id = library.get("defaultBackend")
+    backend_id = library.get("defaultBackend") if own else None
+    if not backend_id:
+        backend_id = next((b["id"] for b in items(call(base, "GET", "/backends"))
+                           if b.get("name") == backend_spec["name"]), None)
     if not backend_id:
         backend = call(base, "POST", "/backends", {
             "name": backend_spec["name"],
@@ -187,10 +202,13 @@ def main():
         backend_id = backend["id"]
         print(f"created backend {backend_id}")
 
-    call(base, "PUT", f"/libraries/{quoted(library_id)}", {
-        "name": spec["name"], "description": spec["description"],
-        "slug": spec["slug"], "defaultBackend": backend_id,
-    })
+    if own:
+        call(base, "PUT", f"/libraries/{quoted(library_id)}", {
+            "name": spec["name"], "description": spec["description"],
+            "slug": spec["slug"], "defaultBackend": backend_id,
+        })
+    for entry in entries:
+        entry["tags"] = ["index-config", *entry.get("tags", [])]
 
     tag_ids = ensure_tags(base, library_id, sorted({t for e in entries for t in e.get("tags", [])}))
     existing = {entry["name"]: entry for entry in items(call(base, "GET", "/queries"))
@@ -202,13 +220,14 @@ def main():
         if query is None:
             query = call(base, "POST", "/queries", {
                 "name": entry["name"], "description": entry["description"],
-                "isPartOf": [library_id], "tags": tags,
+                "isPartOf": [library_id], "tags": tags, "defaultBackend": backend_id,
             })
             current = None
         else:
-            if sorted(query.get("tags") or []) != sorted(tags) or query.get("description") != entry["description"]:
+            if (sorted(query.get("tags") or []) != sorted(tags) or query.get("description") != entry["description"]
+                    or query.get("defaultBackend") != backend_id):
                 call(base, "PUT", f"/queries/{quoted(query['id'])}",
-                     {"tags": tags, "description": entry["description"]})
+                     {"tags": tags, "description": entry["description"], "defaultBackend": backend_id})
             current = None
             if query.get("currentVersion"):
                 versions = items(call(base, "GET", f"/queries/{quoted(query['id'])}/versions"))
@@ -223,7 +242,7 @@ def main():
         })
         print(f"saved {entry['name']}")
 
-    print(json.dumps({"library": library_id, "slug": spec["slug"], "backend": backend_id}))
+    print(json.dumps({"library": library_id, "slug": slug, "backend": backend_id}))
 
 
 if __name__ == "__main__":

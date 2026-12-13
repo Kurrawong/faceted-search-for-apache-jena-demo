@@ -29,7 +29,7 @@ Loading also stores each tool's first call in [`examples/books.calls.json`](exam
 
 `load-library` loads `library.json` into the sqlib at `sqlib` without starting or restarting it, and `clear-definitions` empties the library's store; `just up` and `just test` at the repository root use them, with `demo` and `refusals`, against the compose stack.
 
-To connect an MCP client, run `just load` and point the client at `http://localhost:3240/mcp/index-config`. Auth is disabled in [`compose.yaml`](compose.yaml), so use it only on your own machine.
+To connect an MCP client, run `just load` and point the client at `http://localhost:3240/mcp/index-config`. The demo stack at the repository root loads these queries into its `luc` library instead (`just load-library luc`), so there they are at `/sqlib/mcp/luc`. Auth is disabled in [`compose.yaml`](compose.yaml), so use it only on your own machine.
 
 ## Tools
 

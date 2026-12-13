@@ -95,7 +95,7 @@ up: birds wrybill sqlib-ui mcp-app-kit
     just _wait '{{site}}/$/ping'
     just _wait '{{seed_sqlib}}/health'
     {{run}} just -f queries/justfile sqlib_url={{seed_sqlib}} backend_endpoint=http://fuseki:3030{{endpoint_path}} load
-    {{run}} just -f index-config/justfile sqlib={{seed_sqlib}} load-library
+    {{run}} just -f index-config/justfile sqlib={{seed_sqlib}} load-library luc
     @echo "Returning sqlib to read-only; its restart publishes the libraries' tools."
     {{compose}} up -d
     just _wait '{{site}}/sqlib/health'
@@ -113,7 +113,7 @@ req-sync pm3=env("PM3_SHOW_URL", ""):
 # Run the query and index-config tests against the running stack, through Caddy.
 test:
     just -f queries/justfile sqlib_url={{site}}/sqlib endpoint={{site}}{{endpoint_path}} test
-    just -f index-config/justfile sqlib={{site}}/sqlib clear-definitions demo refusals
+    just -f index-config/justfile sqlib={{site}}/sqlib slug=luc clear-definitions demo refusals
     just mcp-app-test http://127.0.0.1:{{INDEX_DESIGN_PORT}}/mcp
     just _check-read-only
 
@@ -132,7 +132,7 @@ open:
     @echo "sqlib UI       {{site}}/sqlib-ui/"
     @echo "sqlib API      {{site}}/sqlib/"
     @if [ "$DEMO_DEV" = 1 ]; then echo "Requirements   {{site}}/dev/requirements"; fi
-    @echo "MCP            {{site}}/sqlib/mcp/luc  {{site}}/sqlib/mcp/luc-raw  {{site}}/sqlib/mcp/index-config"
+    @echo "MCP            {{site}}/sqlib/mcp/luc (search and index design)  {{site}}/sqlib/mcp/luc-raw (example queries)"
     @echo "Index design   http://127.0.0.1:{{INDEX_DESIGN_PORT}}/mcp (MCP, with a view for MCP Apps clients)"
 
 # Stop the stack. sqlib's volume, with the loaded libraries, is kept.

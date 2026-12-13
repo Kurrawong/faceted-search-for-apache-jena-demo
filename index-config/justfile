@@ -3,6 +3,8 @@
 # taskset and nice for the same reason.
 
 sqlib := env("SQLIB_URL", "http://localhost:3240")
+# The library whose /mcp endpoint demo, structures and refusals call.
+slug := "index-config"
 run := "taskset -c 0-9 nice -n 10 python3"
 
 # Load the library, build the books definition through MCP, test refusals, and load the export into Fuseki.
@@ -19,8 +21,10 @@ load: up load-library
     @for i in $(seq 1 60); do curl -sf {{sqlib}}/health >/dev/null && exit 0; sleep 2; done; echo "sqlib did not restart" >&2; exit 1
 
 # Load library.json into the sqlib at `sqlib`, without starting or restarting anything.
-load-library:
-    {{run}} scripts/load_library.py --url {{sqlib}}
+# `slug` names the library to load into: the root justfile passes luc, so that one MCP
+# endpoint serves the search and index-design tools.
+load-library slug="index-config":
+    {{run}} scripts/load_library.py --url {{sqlib}} --slug {{slug}}
 
 # Write bundle.json, the library with its updates, for wrybill's index builder. The sqlib at
 # `sqlib` must export updates (recalcitrantsupplant/sqlib#232) and hold the library.
@@ -34,16 +38,16 @@ clear-definitions:
 # Build the books definition with MCP tool calls only, and write its export to test/out/books.ttl.
 demo:
     mkdir -p test/out
-    {{run}} scripts/mcp_calls.py --url {{sqlib}} --list --export test/out/books.ttl examples/books.calls.json
+    {{run}} scripts/mcp_calls.py --url {{sqlib}} --slug {{slug}} --list --export test/out/books.ttl examples/books.calls.json
 
 # Add an alternative path, facet hierarchies and nested blocks to the books definition through MCP, and start Fuseki on the result.
 structures:
-    {{run}} scripts/mcp_calls.py --url {{sqlib}} --export test/out/structures.ttl examples/structures.calls.json
+    {{run}} scripts/mcp_calls.py --url {{sqlib}} --slug {{slug}} --export test/out/structures.ttl examples/structures.calls.json
     {{run}} test/export_test.py --definition test/out/structures.ttl --sqlib-url {{sqlib}}
 
 # Make calls that each tool must refuse, through MCP.
 refusals:
-    {{run}} scripts/mcp_calls.py --url {{sqlib}} examples/refusals.calls.json
+    {{run}} scripts/mcp_calls.py --url {{sqlib}} --slug {{slug}} examples/refusals.calls.json
 
 # Start the fork's Fuseki on test/out/books.ttl and search it.
 export-test:
