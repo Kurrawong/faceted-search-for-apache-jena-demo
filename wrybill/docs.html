@@ -29,8 +29,11 @@
     <tr><th>SPARQL endpoint</th><td><code>/birds/sparql</code></td></tr>
     <tr><th><a href="/sqlib-ui/queries?library={library:luc-raw}">sqlib</a></th><td>The query libraries in sqlib's own UI, read-only</td></tr>
     <tr><th>sqlib API</th><td><code>/sqlib/</code></td></tr>
-    <tr><th>MCP</th><td><code>/sqlib/mcp/luc-raw</code> <code>/sqlib/mcp/luc</code> <code data-library="index-config">/sqlib/mcp/index-config</code></td></tr>
-    <tr><th>OpenAPI</th><td><code>/sqlib/tools/luc-raw/openapi.json</code> <code>/sqlib/tools/luc/openapi.json</code></td></tr>
+    <tr><th>MCP: example queries</th><td><code>/sqlib/mcp/luc-raw</code><br>The 47 example queries as tools, with their values written in, one feature each</td></tr>
+    <tr><th>MCP: search</th><td><code>/sqlib/mcp/luc</code><br>Eight search tools whose values are parameters: search, matches, facets, a page of hits with its counts, field values, nested records, index configuration and index statistics</td></tr>
+    <tr data-library="index-config"><th>MCP: index design</th><td><code data-library="index-config">/sqlib/mcp/index-config</code><br>Tools that build, check and export an index definition for your own data, to load on the Index configuration page</td></tr>
+    <tr><th>OpenAPI: example queries</th><td><code>/sqlib/tools/luc-raw/openapi.json</code><br>The example-query tools above, as HTTP</td></tr>
+    <tr><th>OpenAPI: search</th><td><code>/sqlib/tools/luc/openapi.json</code><br>The search tools above, as HTTP</td></tr>
   </table>
 </section>
 
