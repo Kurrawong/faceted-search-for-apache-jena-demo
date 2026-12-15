@@ -12,6 +12,7 @@ Demonstrations of the SHACL entity indexing and faceted search in [Kurrawong/jen
 | `index-config/` | A sqlib library that builds and validates a `text:shapes` index definition, and `bundle.json`, its export with updates, which the site's index builder runs in the page |
 | `mcp-app/` | An MCP server for designing an index in a chat: the index-config tools and a view for clients that render MCP Apps. [mcp-app/README.md](mcp-app/README.md) |
 | `docs/` | [index-builder.md](docs/index-builder.md), the design of the Index configuration page's index builder |
+| `benchmarks/` | Fuseki against QLever benchmark records: [qlever-2026-12-15.md](benchmarks/qlever-2026-12-15.md), the run the Home page's comparison shows |
 | `wrybill/` | The site's settings, home and Docs pages, and birds search form, which `just up` puts beside the wrybill build |
 | `req/` | The site's copy of the pm3 requirements for dev mode, the marks map, and the script that writes the copy |
 | `tutorial/` | From an index definition to a search page |
