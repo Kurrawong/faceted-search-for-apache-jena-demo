@@ -12,7 +12,7 @@ WHERE {
       "birds"    # index
       "default"  # fields
       "*"        # query
-      '["recordRegion_recordSubregion_recordCountry"]'  # facet fields
+      '["https://example.org/birds/index/dimension#recordGeography"]'  # facet fields
       '{"op":"=","args":[{"property":"https://example.org/birds/index/field#recordRegion"},"https://example.org/birds/vocab/region/m49-019"]}'  # filter
       20         # max values
       1          # min count

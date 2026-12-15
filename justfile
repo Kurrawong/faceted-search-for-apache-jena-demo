@@ -35,7 +35,7 @@ run := "taskset -c " + DEMO_CPUS + " nice -n 10"
 
 # The birds dataset (https://github.com/recalcitrantsupplant/birds-dataset) at this release.
 # compose/birds/birds.sha256 holds each asset's hash, so a changed download is refused.
-export BIRDS_TAG := env("BIRDS_TAG", "v0.5.0")
+export BIRDS_TAG := env("BIRDS_TAG", "v0.6.0")
 birds_url := "https://github.com/recalcitrantsupplant/birds-dataset/releases/download/" + BIRDS_TAG
 endpoint_path := "/birds/sparql"
 

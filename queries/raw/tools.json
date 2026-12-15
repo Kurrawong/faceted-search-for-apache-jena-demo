@@ -81,7 +81,7 @@
     "description": "Facet counts under a filter, the drill-down step of a search page: after the user picks New Zealand, the order and migration counts are recounted within New Zealand."
   },
   "28-facet-all-fields": {
-    "description": "The wildcard facet request \"*\" counts every flat and hierarchical facetable field over the whole index. Hierarchy dimensions appear under their dimension IRI, such as https://example.org/birds/index/dimension#taxonomy, and the nested hierarchy under the name recordRegion_recordSubregion_recordCountry. Numeric fields are left out; 29-facet-numeric-ranges.rq counts them in ranges."
+    "description": "The wildcard facet request \"*\" counts every flat and hierarchical facetable field over the whole index. Hierarchy dimensions appear under their dimension IRI, such as https://example.org/birds/index/dimension#taxonomy, and the nested hierarchy under its IRI, https://example.org/birds/index/dimension#recordGeography. Numeric fields are left out; 29-facet-numeric-ranges.rq counts them in ranges."
   },
   "29-facet-numeric-ranges": {
     "description": "Range facets on an integer field and a double field. Each \"ranges\" array lists bucket boundaries, and null leaves an end open: year buckets are before 2020, 2020 to 2024 and 2025 on, and body mass buckets are in grams. Range rows bind ?low and ?high."

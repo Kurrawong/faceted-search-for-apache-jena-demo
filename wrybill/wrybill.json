@@ -59,7 +59,7 @@
     "lucene.defaultFields": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#field-properties",
     "lucene.facet.flat": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#lucfacet",
     "lucene.facet.range": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#facetfields",
-    "lucene.facet.hierarchy": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#naming-a-facet-hierarchy",
+    "lucene.facet.hierarchy": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#facet-hierarchies",
     "lucene.sort": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#sort-specs",
     "lucene.paging": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#paging",
     "lucene.source.query": "",
