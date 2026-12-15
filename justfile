@@ -74,6 +74,10 @@ sqlib_ui_rev := "d04ca2550ce1bf8dd894dd820ed73d43516f8600"
 # checkout (WRYBILL_DIR, SQLIB_DIR) that has the commit.
 wrybill_src := env("WRYBILL_DIR", "https://github.com/Kurrawong/wrybill.git")
 sqlib_src := env("SQLIB_DIR", "https://github.com/recalcitrantsupplant/sqlib.git")
+# disaster-resilience-explorer at the commit that holds the 2026-12-15 benchmark's queries and
+# measured calls (benchmarks/qlever-2026-12-15.md), for `bench-libraries`.
+dre_rev := "1e8f3cb2678a60884d87d5341188dc4ce7aee166"
+dre_src := "https://github.com/Kurrawong/disaster-resilience-explorer.git"
 build := justfile_directory() / ".build"
 # The path the site is served under: / for the compose stack, /jena-lucene-demo/ on GitHub Pages
 # (pages/). wrybill and sqlib's web UI are rebuilt when it changes; each build's .base records it.
@@ -97,6 +101,7 @@ up: birds wrybill sqlib-ui mcp-app-kit
     just _wait '{{seed_sqlib}}/health'
     {{run}} just -f queries/justfile sqlib_url={{seed_sqlib}} backend_endpoint=http://fuseki:3030{{endpoint_path}} load
     {{run}} just -f index-config/justfile sqlib={{seed_sqlib}} load-library luc
+    {{run}} just bench-libraries {{seed_sqlib}}
     @echo "Returning sqlib to read-only; its restart publishes the libraries' tools."
     {{compose}} up -d
     just _wait '{{site}}/sqlib/health'
@@ -210,6 +215,20 @@ mcp-app-kit:
     mkdir -p "$out"
     cp "{{build}}/sqlib-kit/packages/mcp-app/src/kit/bridge.js" "{{build}}/sqlib-kit/packages/mcp-app/src/kit/base.css" "$out/"
     echo "{{sqlib_runtime_rev}}" > "$out/.rev"
+
+# Load the queries of the Fuseki and QLever benchmark of 2026-12-15 into the sqlib at SQLIB, each
+# with one measured call's arguments as its browser default (benchmarks/sqlib/load.mjs). The
+# queries and calls come from disaster-resilience-explorer at dre_rev.
+bench-libraries sqlib:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dir="{{build}}/dre"
+    if [ "$(git -C "$dir" rev-parse HEAD 2>/dev/null)" != "{{dre_rev}}" ]; then
+      rm -rf "$dir"
+      just _fetch "{{dre_src}}" {{dre_rev}} "$dir"
+    fi
+    node benchmarks/sqlib/load.mjs "{{sqlib}}" "$dir" > "{{build}}/bench-libraries.json"
+    echo "Loaded the benchmark libraries bench-fuseki and bench-qlever into {{sqlib}} ({{build}}/bench-libraries.json)"
 
 # Fetch one commit of a repository (a URL or a local checkout) into an empty directory.
 _fetch src rev dest:
