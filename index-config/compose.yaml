@@ -1,5 +1,5 @@
 # sqlib serving the index-config library, and, under the "test" profile,
-# Fuseki from the Kurrawong/jena fork loading an exported definition.
+# Fuseki from the Kurrawong/faceted-search-for-apache-jena fork loading an exported definition.
 name: index-config
 services:
   sqlib:

@@ -1,6 +1,6 @@
 # mcp-app
 
-An MCP server for designing a Kurrawong/jena text index in a chat. It publishes the [index-config](../index-config/README.md) library's tools, which sqlib serves, and adds `show-index-design`, whose result a client that renders [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) shows as an editable view.
+An MCP server for designing a Kurrawong/faceted-search-for-apache-jena text index in a chat. It publishes the [index-config](../index-config/README.md) library's tools, which sqlib serves, and adds `show-index-design`, whose result a client that renders [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) shows as an editable view.
 
 MCP is meant for this design step. Once an index is configured, a client queries it through sqlib's published query tools over HTTP, which have an OpenAPI description at `/sqlib/tools/{library}/openapi.json`.
 

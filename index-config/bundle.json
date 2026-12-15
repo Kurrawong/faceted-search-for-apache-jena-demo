@@ -5,7 +5,7 @@
  },
  "queries": {
   "check-analyzer-type-unknown": {
-   "description": "idx:analyzer, idx:queryAnalyzer or idx:normalizer names a resource with no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/jena fork.",
+   "description": "idx:analyzer, idx:queryAnalyzer or idx:normalizer names a resource with no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -53,7 +53,7 @@
    "textHash": "sha256-2f178f7cb30d4dd79e994054da211aba73dcc1cd80e235a4c7226dff91321690"
   },
   "check-column-field-missing": {
-   "description": "An idx:column has no idx:field. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/jena fork.",
+   "description": "An idx:column has no idx:field. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -97,7 +97,7 @@
    "textHash": "sha256-c92d411b712ed23b9935a5d07e9c268e6f0cde607190f5f74602cb4997711853"
   },
   "check-column-field-type": {
-   "description": "An idx:column binds an idx:TemporalField or idx:LatLonField. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/jena fork.",
+   "description": "An idx:column binds an idx:TemporalField or idx:LatLonField. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -141,7 +141,7 @@
    "textHash": "sha256-db14af552da24184e8fde20b9be6b1f59b62fec96dfc370f190b721fa1d27475"
   },
   "check-column-name-or-index": {
-   "description": "An idx:column has both or neither of idx:columnName and idx:columnIndex. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/jena fork.",
+   "description": "An idx:column has both or neither of idx:columnName and idx:columnIndex. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -185,7 +185,7 @@
    "textHash": "sha256-61ef76f58ca44524f831590028bcaa60fa5b1571aa48389679bc03312abc26b0"
   },
   "check-column-path-or-self": {
-   "description": "An idx:column carries sh:path, idx:path or idx:self. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/jena fork.",
+   "description": "An idx:column carries sh:path, idx:path or idx:self. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -284,7 +284,7 @@
    "textHash": "sha256-5c4285710df43c6c84a93d61bf27d67dca802011a0f6bc8723bc69a26b743e56"
   },
   "check-directory-missing": {
-   "description": "The index has no text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork.",
+   "description": "The index has no text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -324,7 +324,7 @@
    "textHash": "sha256-6b5bf7047d29d4e4113bfc3d86c33813f6480b0b56f5772de86039f5a9d5c8c3"
   },
   "check-directory-repeated": {
-   "description": "The index has more than one text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork.",
+   "description": "The index has more than one text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -364,7 +364,7 @@
    "textHash": "sha256-644b9f5fe61f7efb62f9935e1b695ad766441d933e96c8c35431e593f74e7faf"
   },
   "check-doc-id-field-differs": {
-   "description": "Two shapes of one index have different idx:docIdField values (default \"uri\"). Enforced at load by ShaclIndexMapping.validateDocIdFieldUniformity in the Kurrawong/jena fork.",
+   "description": "Two shapes of one index have different idx:docIdField values (default \"uri\"). Enforced at load by ShaclIndexMapping.validateDocIdFieldUniformity in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -408,7 +408,7 @@
    "textHash": "sha256-4fcfeef68e96d5103af3f7314137b074696a67c0f67b0d0cca646934d43c650a"
   },
   "check-external-columns-missing": {
-   "description": "idx:externalSource has no idx:column. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/jena fork.",
+   "description": "idx:externalSource has no idx:column. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -452,7 +452,7 @@
    "textHash": "sha256-2e2032a327dcc1906b44c748cac002622e68e9ee531bd26924a07993f8ee83d8"
   },
   "check-external-format-invalid": {
-   "description": "idx:externalSource has no idx:format, or one other than idx:CsvFile and idx:TsvFile. Enforced at load by ShaclIndexAssembler.parseExternalFormat in the Kurrawong/jena fork.",
+   "description": "idx:externalSource has no idx:format, or one other than idx:CsvFile and idx:TsvFile. Enforced at load by ShaclIndexAssembler.parseExternalFormat in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -496,7 +496,7 @@
    "textHash": "sha256-61f57d09cf0f125df9409b50f2ac67857ed57bfd28981564c3d28790f98ca3d7"
   },
   "check-external-location-missing": {
-   "description": "idx:externalSource has no idx:location. Enforced at load by ShaclIndexAssembler.parseExternalSource in the Kurrawong/jena fork.",
+   "description": "idx:externalSource has no idx:location. Enforced at load by ShaclIndexAssembler.parseExternalSource in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -540,7 +540,7 @@
    "textHash": "sha256-d24224bd4c4b00e05a571e9956ae6a6099da346f36fc55d964c26073111a05a4"
   },
   "check-external-nested-name-missing": {
-   "description": "An idx:nested block with idx:externalSource has no idx:nestedName. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/jena fork.",
+   "description": "An idx:nested block with idx:externalSource has no idx:nestedName. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -584,7 +584,7 @@
    "textHash": "sha256-94df6bd32efab694626e6a328cb721a456f3e19f56f88784160af42babc76d91"
   },
   "check-external-subject-column-missing": {
-   "description": "idx:externalSource has no idx:subjectColumn, or with idx:headerless true no idx:subjectColumnIndex. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/jena fork.",
+   "description": "idx:externalSource has no idx:subjectColumn, or with idx:headerless true no idx:subjectColumnIndex. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -628,7 +628,7 @@
    "textHash": "sha256-b9099254ad2503451ecf101239378c99ba15f9bd35a7532d54a3dafe6891e996"
   },
   "check-external-with-property": {
-   "description": "An idx:nested block has both idx:externalSource and idx:property. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/jena fork.",
+   "description": "An idx:nested block has both idx:externalSource and idx:property. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -672,7 +672,7 @@
    "textHash": "sha256-0305ada78b5fbb31a513c694b75277118ed22b1a64300d5af637d71a8d83531a"
   },
   "check-field-has-occurrence-data": {
-   "description": "A field carries sh:path, idx:path, sh:class, sh:nodeKind, sh:datatype or idx:field. Enforced at load by ShaclIndexAssembler.rejectOccurrencePropertiesOnCanonicalField in the Kurrawong/jena fork.",
+   "description": "A field carries sh:path, idx:path, sh:class, sh:nodeKind, sh:datatype or idx:field. Enforced at load by ShaclIndexAssembler.rejectOccurrencePropertiesOnCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -720,7 +720,7 @@
    "textHash": "sha256-20941530da2758780a978247402834b0ee59e4c757d82c6d43689e1a859a6489"
   },
   "check-field-name-missing": {
-   "description": "A bound field has no idx:fieldName. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/jena fork.",
+   "description": "A bound field has no idx:fieldName. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -768,7 +768,7 @@
    "textHash": "sha256-113348d91ec21c8a3dc0db2d183565e22f824d3e5b5bd67e0568036e480070f2"
   },
   "check-field-name-shared": {
-   "description": "One idx:fieldName is claimed by two field IRIs in one index. Enforced at load by ShaclIndexMapping.validateFieldNameUniqueness in the Kurrawong/jena fork.",
+   "description": "One idx:fieldName is claimed by two field IRIs in one index. Enforced at load by ShaclIndexMapping.validateFieldNameUniqueness in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -816,7 +816,7 @@
    "textHash": "sha256-0653b394dcd867799067c06ce56968133378ee84da430b9ab6c0af377bc4bd1f"
   },
   "check-field-type-unknown": {
-   "description": "idx:fieldType is not one of the field types. Enforced at load by ShaclIndexAssembler.parseFieldType in the Kurrawong/jena fork.",
+   "description": "idx:fieldType is not one of the field types. Enforced at load by ShaclIndexAssembler.parseFieldType in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -864,7 +864,7 @@
    "textHash": "sha256-b2ff403bbfc869f1999b47a725513a2c466637aac8b535fa0ef69e2aad96b5eb"
   },
   "check-hierarchy-level-unknown": {
-   "description": "A facet hierarchy level is not the IRI of a field bound in the same scope: the shape for a shape's hierarchy, the block for an idx:nested hierarchy. A field reached only through a sh:node step is reported too. Enforced at load by ShaclIndexAssembler.parseHierarchies, ShaclIndexMapping.validateHierarchyScope in the Kurrawong/jena fork.",
+   "description": "A facet hierarchy level is not the IRI of a field bound in the same scope: the shape for a shape's hierarchy, the block for an idx:nested hierarchy. A field reached only through a sh:node step is reported too. Enforced at load by ShaclIndexAssembler.parseHierarchies, ShaclIndexMapping.validateHierarchyScope in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -912,7 +912,7 @@
    "textHash": "sha256-504c2b63df842fdaf4eb33c7ea59d413397c364f37efba3df81cac9a1db34c6e"
   },
   "check-hierarchy-not-list": {
-   "description": "idx:facetHierarchy, or the idx:levels it names, is a literal. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/jena fork.",
+   "description": "idx:facetHierarchy, or the idx:levels it names, is a literal. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -956,7 +956,7 @@
    "textHash": "sha256-aa117cc4be36518769ca0f62ae3908a98ca2ae76e9ce270aad85516fcf9e1da7"
   },
   "check-hierarchy-too-short": {
-   "description": "A facet hierarchy has fewer than two levels. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/jena fork.",
+   "description": "A facet hierarchy has fewer than two levels. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1000,7 +1000,7 @@
    "textHash": "sha256-96e007c26bcf514feaff922df8ee06e4e67ff3dbd837d100a11256995f5ae4fb"
   },
   "check-index-analyzer-not-resource": {
-   "description": "text:analyzer or text:queryAnalyzer on the index is a literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork.",
+   "description": "text:analyzer or text:queryAnalyzer on the index is a literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1040,7 +1040,7 @@
    "textHash": "sha256-aeef84435cba5c2f5c1af2fc656d1645e4d7c735f19b164fc19507b600e11d29"
   },
   "check-index-analyzer-type-unknown": {
-   "description": "text:analyzer or text:queryAnalyzer on the index has no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/jena fork.",
+   "description": "text:analyzer or text:queryAnalyzer on the index has no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1080,7 +1080,7 @@
    "textHash": "sha256-13ec47297971bf1f870bef5426c5e08b783b09d3b941c02f4af2bb4adcdca90b"
   },
   "check-index-id-repeated": {
-   "description": "Two indexes have the same text:indexId. One dataset cannot hold both. Enforced at load by TextDatasetAssembler in the Kurrawong/jena fork.",
+   "description": "Two indexes have the same text:indexId. One dataset cannot hold both. Enforced at load by TextDatasetAssembler in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1120,7 +1120,7 @@
    "textHash": "sha256-7174b9d4cbebc8a215db8785f56398710c5fb17f2a3a76cd2ae26ceb48286d78"
   },
   "check-index-setting-not-boolean": {
-   "description": "text:splitOnWhitespace, text:autoGeneratePhraseQueries or text:exposeConfig is not an xsd:boolean, or text:storeValues is not a literal. Enforced at load by ShaclTextIndexAssembler.booleanSetting in the Kurrawong/jena fork.",
+   "description": "text:splitOnWhitespace, text:autoGeneratePhraseQueries or text:exposeConfig is not an xsd:boolean, or text:storeValues is not a literal. Enforced at load by ShaclTextIndexAssembler.booleanSetting in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1164,7 +1164,7 @@
    "textHash": "sha256-5528edce2c615cea8625ea5184c567a5ee80b4054be7e47e5d314951144e6eeb"
   },
   "check-join-path-unsupported": {
-   "description": "idx:joinPath uses an alternative, a repeated path, or an inverse of something other than a predicate. Enforced at load by ShaclIndexAssembler.collectJoinSteps in the Kurrawong/jena fork.",
+   "description": "idx:joinPath uses an alternative, a repeated path, or an inverse of something other than a predicate. Enforced at load by ShaclIndexAssembler.collectJoinSteps in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1212,7 +1212,7 @@
    "textHash": "sha256-c8ab329b45f26fa6c5ed8e2376d973b45cc11f24c29089230afb4e80ee307546"
   },
   "check-legacy-shape-field": {
-   "description": "The shape carries idx:field, the old form of binding a field. Enforced at load by ShaclIndexAssembler.rejectLegacyShapeFieldList in the Kurrawong/jena fork.",
+   "description": "The shape carries idx:field, the old form of binding a field. Enforced at load by ShaclIndexAssembler.rejectLegacyShapeFieldList in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1260,7 +1260,7 @@
    "textHash": "sha256-5f24899b79575484ac149a5d5c619723820a7eed06f192cf10848a455e89fe23"
   },
   "check-localized-language-not-string": {
-   "description": "text:language on a field's analyzer is not a literal. Enforced at load by LocalizedAnalyzerAssembler.open in the Kurrawong/jena fork.",
+   "description": "text:language on a field's analyzer is not a literal. Enforced at load by LocalizedAnalyzerAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1308,7 +1308,7 @@
    "textHash": "sha256-7adeeb2c4bbe01a07b33624c6116c4dd51797521253dcf2f42012a9dea1f976a"
   },
   "check-max-facet-hits-not-integer": {
-   "description": "text:maxFacetHits is not an integer literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork.",
+   "description": "text:maxFacetHits is not an integer literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1352,7 +1352,7 @@
    "textHash": "sha256-a3dd4dfb81642c500e14be8d54c7a1d728cadcac974833c09d275f5cfafd04a0"
   },
   "check-n-gram-setting-not-integer": {
-   "description": "text:minGram or text:maxGram on a field's analyzer is not an integer literal. Enforced at load by EdgeNGramAnalyzerAssembler.open in the Kurrawong/jena fork.",
+   "description": "text:minGram or text:maxGram on a field's analyzer is not an integer literal. Enforced at load by EdgeNGramAnalyzerAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1404,7 +1404,7 @@
    "textHash": "sha256-2e9bbc8666d63367548a36dd65eea8d80acf3322ccd08706664c402c0f8e809f"
   },
   "check-nested-not-resource": {
-   "description": "idx:nested is a literal. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/jena fork.",
+   "description": "idx:nested is a literal. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1448,7 +1448,7 @@
    "textHash": "sha256-571366831b14e3a747696500e0d208621aafb61bed2ead96ce835ecd53fb7315"
   },
   "check-nested-property-missing": {
-   "description": "An idx:nested block with idx:joinPath has no idx:property. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/jena fork.",
+   "description": "An idx:nested block with idx:joinPath has no idx:property. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1492,7 +1492,7 @@
    "textHash": "sha256-e7ff945963453f8e7a65124e98121286c33e03bed1ddadc7b2f5dec6752f797d"
   },
   "check-nested-source-missing": {
-   "description": "An idx:nested block has neither idx:joinPath nor idx:externalSource. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/jena fork.",
+   "description": "An idx:nested block has neither idx:joinPath nor idx:externalSource. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1536,7 +1536,7 @@
    "textHash": "sha256-ccadf706167db7507c7dcc11df1ad243aaa7831d0fe522c24b8029606dad21e8"
   },
   "check-nested-source-repeated": {
-   "description": "An idx:nested block has both idx:joinPath and idx:externalSource. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/jena fork.",
+   "description": "An idx:nested block has both idx:joinPath and idx:externalSource. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1580,7 +1580,7 @@
    "textHash": "sha256-5abe4b377224a1e2db2d4841339a167a573effbcb8674f24141d84b34941652c"
   },
   "check-normalizer-not-keyword": {
-   "description": "idx:normalizer is set on a field that is not idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/jena fork.",
+   "description": "idx:normalizer is set on a field that is not idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1628,7 +1628,7 @@
    "textHash": "sha256-f414bd264e654000b2a56e3f7e4a6b0f894818cda44d94c8a0863fd03aff2165"
   },
   "check-normalizer-not-resource": {
-   "description": "idx:normalizer on a keyword field is a literal. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/jena fork.",
+   "description": "idx:normalizer on a keyword field is a literal. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1676,7 +1676,7 @@
    "textHash": "sha256-976964b4af1f79f2bfc4546cd78f8f4c1a39e926b15454a6e0a21c79f4182726"
   },
   "check-occurrence-constraint-rejected": {
-   "description": "An occurrence carries a SHACL constraint that has no meaning for one value. Enforced at load by ShaclConstraints.valueCondition in the Kurrawong/jena fork.",
+   "description": "An occurrence carries a SHACL constraint that has no meaning for one value. Enforced at load by ShaclConstraints.valueCondition in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1724,7 +1724,7 @@
    "textHash": "sha256-86e2a46ea2aa3a8ec88bf11cec3d426c22a1e25a3d7ce9e535fceb70360f1506"
   },
   "check-occurrence-field-missing": {
-   "description": "An occurrence has no idx:field and is not a sh:node step. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork.",
+   "description": "An occurrence has no idx:field and is not a sh:node step. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1772,7 +1772,7 @@
    "textHash": "sha256-4e12ecf2b2a5c3e20c258e78d705d0637a9586833e972bbcfdfad23a5b0831cb"
   },
   "check-occurrence-has-field-data": {
-   "description": "An occurrence carries a property that belongs on the field, or idx:path. Enforced at load by ShaclIndexAssembler.rejectCanonicalFieldPropertiesOnOccurrence in the Kurrawong/jena fork.",
+   "description": "An occurrence carries a property that belongs on the field, or idx:path. Enforced at load by ShaclIndexAssembler.rejectCanonicalFieldPropertiesOnOccurrence in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1820,7 +1820,7 @@
    "textHash": "sha256-4053ea43e980cc0a8c776493b6c4f00217f6f8d62db624630195cb4a91d0fa06"
   },
   "check-occurrence-not-resource": {
-   "description": "sh:property or idx:property is a literal. Enforced at load by ShaclIndexAssembler.parseRootOccurrences, parseNestedDefs in the Kurrawong/jena fork.",
+   "description": "sh:property or idx:property is a literal. Enforced at load by ShaclIndexAssembler.parseRootOccurrences, parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1868,7 +1868,7 @@
    "textHash": "sha256-18610a9b905ceec994d642960ff821bc8045f9ba00bd7f8a8a731ba63417a682"
   },
   "check-path-and-self": {
-   "description": "An occurrence has both sh:path and idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork.",
+   "description": "An occurrence has both sh:path and idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1916,7 +1916,7 @@
    "textHash": "sha256-9ab8a28524d43f03a6529ff4623546cedcad053a888301918afde65c3e625b7d"
   },
   "check-path-missing": {
-   "description": "An occurrence has neither sh:path nor idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork.",
+   "description": "An occurrence has neither sh:path nor idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -1964,7 +1964,7 @@
    "textHash": "sha256-6b7d00e7963ebd0fb3a7573f7c76abcd66b82c34273f05163a042698745dcd4d"
   },
   "check-path-unsupported": {
-   "description": "sh:path uses sh:zeroOrMorePath, sh:oneOrMorePath or sh:zeroOrOnePath. Enforced at load by ShaclIndexAssembler.parseShaclPath in the Kurrawong/jena fork.",
+   "description": "sh:path uses sh:zeroOrMorePath, sh:oneOrMorePath or sh:zeroOrOnePath. Enforced at load by ShaclIndexAssembler.parseShaclPath in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2012,7 +2012,7 @@
    "textHash": "sha256-3791110259b101c28906c000d6ec7db99f9a019a66aa1573ec0465244cca31fa"
   },
   "check-phrase-queries-need-whitespace-split": {
-   "description": "text:splitOnWhitespace is false while text:autoGeneratePhraseQueries is true, its default. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork.",
+   "description": "text:splitOnWhitespace is false while text:autoGeneratePhraseQueries is true, its default. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2052,7 +2052,7 @@
    "textHash": "sha256-b585c057d76071b9d387cf37065a8f0bead64f8259ab9f4d1f3d33126381924f"
   },
   "check-self-field-type": {
-   "description": "A field fed by idx:self is not idx:TextField or idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork.",
+   "description": "A field fed by idx:self is not idx:TextField or idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2100,7 +2100,7 @@
    "textHash": "sha256-3abb202876d348486446920bd1d9df97ee5f4256391852fed39626175b9093a7"
   },
   "check-self-not-true": {
-   "description": "idx:self is anything other than true. Enforced at load by ShaclIndexAssembler.isSelfBound in the Kurrawong/jena fork.",
+   "description": "idx:self is anything other than true. Enforced at load by ShaclIndexAssembler.isSelfBound in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2148,7 +2148,7 @@
    "textHash": "sha256-7ab68c22048d698f5961dc188c40ed3884a9d53e087be1c01e5e57c55ab98946"
   },
   "check-shape-empty": {
-   "description": "The shape has no sh:property and no idx:nested. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/jena fork.",
+   "description": "The shape has no sh:property and no idx:nested. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2196,7 +2196,7 @@
    "textHash": "sha256-1304217124b90f8808b205f6d0c058b0c6cb6ff4909458feee3c4e727940f808"
   },
   "check-shape-not-resource": {
-   "description": "A text:shapes item is a literal. Enforced at load by ShaclIndexAssembler.parseShapes in the Kurrawong/jena fork.",
+   "description": "A text:shapes item is a literal. Enforced at load by ShaclIndexAssembler.parseShapes in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2236,7 +2236,7 @@
    "textHash": "sha256-64dd38fd109503647782f53c473df827af1a726ee86468d5c6af9fea509ebadc"
   },
   "check-shapes-empty": {
-   "description": "text:shapes is missing or an empty list. Enforced at load by ShaclTextIndexAssembler.open, ShaclIndexAssembler.parseShapes in the Kurrawong/jena fork.",
+   "description": "text:shapes is missing or an empty list. Enforced at load by ShaclTextIndexAssembler.open, ShaclIndexAssembler.parseShapes in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2276,7 +2276,7 @@
    "textHash": "sha256-4edfd31872cac1348901f01dd794e8823df113365bf65dbbb610b65e50a72eda"
   },
   "check-step-constraint": {
-   "description": "A sh:node step carries a SHACL constraint other than sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/jena fork.",
+   "description": "A sh:node step carries a SHACL constraint other than sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2324,7 +2324,7 @@
    "textHash": "sha256-f71f72975e60c40f83d3d89222e37437186bd464106c32bceaaf45e459fbfed1"
   },
   "check-step-has-self": {
-   "description": "A sh:node step carries idx:self. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/jena fork.",
+   "description": "A sh:node step carries idx:self. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2372,7 +2372,7 @@
    "textHash": "sha256-92e89f8093a8a02070b75f31a7961c370549668a7fb1b00ed10612314ecdf425"
   },
   "check-step-node-not-single": {
-   "description": "A sh:node step has more than one sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/jena fork.",
+   "description": "A sh:node step has more than one sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"
@@ -2420,7 +2420,7 @@
    "textHash": "sha256-7d2d4e6f13bf266f7460658caaac3d66ac0999349850f355cd75ec2ff8b03795"
   },
   "check-target-class-missing": {
-   "description": "The shape has no sh:targetClass. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/jena fork.",
+   "description": "The shape has no sh:targetClass. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/faceted-search-for-apache-jena fork.",
    "inferredInputs": [
     [
      "index"

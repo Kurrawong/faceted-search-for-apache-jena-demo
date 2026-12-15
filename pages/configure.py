@@ -3,7 +3,7 @@
 
     configure.py SITE_DIR BASE FUSEKI_URL SQLIB_URL
 
-SITE_DIR holds a wrybill build made with SITE_BASE=BASE (such as /jena-lucene-demo/), the
+SITE_DIR holds a wrybill build made with SITE_BASE=BASE (such as /faceted-search-for-apache-jena-demo/), the
 site's files from wrybill/, and sqlib's web UI at sqlib-ui/. On Pages the site is static, and
 Fuseki and sqlib have their own hosts. This script:
 

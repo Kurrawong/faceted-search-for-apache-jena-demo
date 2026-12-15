@@ -1,6 +1,6 @@
 # index-config
 
-A [sqlib](https://github.com/recalcitrantsupplant/sqlib) library that builds a SHACL-mode index definition (`text:TextIndexShacl` with `text:shapes`) for the [Kurrawong/jena](https://github.com/Kurrawong/jena) fork, checks it against the rules the fork's assembler enforces when Fuseki loads it, and exports it as assembler RDF. sqlib publishes each query as a tool at `/mcp/index-config` (MCP) and `/tools/index-config/{name}` (HTTP), so an MCP client or a form can build a definition with tool calls alone.
+A [sqlib](https://github.com/recalcitrantsupplant/sqlib) library that builds a SHACL-mode index definition (`text:TextIndexShacl` with `text:shapes`) for the [Kurrawong/faceted-search-for-apache-jena](https://github.com/Kurrawong/faceted-search-for-apache-jena) fork, checks it against the rules the fork's assembler enforces when Fuseki loads it, and exports it as assembler RDF. sqlib publishes each query as a tool at `/mcp/index-config` (MCP) and `/tools/index-config/{name}` (HTTP), so an MCP client or a form can build a definition with tool calls alone.
 
 ## Prerequisites
 

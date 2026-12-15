@@ -1,6 +1,6 @@
 # Search query libraries
 
-Two [sqlib](https://github.com/recalcitrantsupplant/sqlib) query libraries for the SHACL entity search in [Kurrawong/jena](https://github.com/Kurrawong/jena), and a test that runs every query against the birds dataset in the compose stack at the repository root.
+Two [sqlib](https://github.com/recalcitrantsupplant/sqlib) query libraries for the SHACL entity search in [Kurrawong/faceted-search-for-apache-jena](https://github.com/Kurrawong/faceted-search-for-apache-jena), and a test that runs every query against the birds dataset in the compose stack at the repository root.
 
 | Directory | sqlib slug | Contents |
 | --- | --- | --- |

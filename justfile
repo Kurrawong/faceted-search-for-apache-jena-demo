@@ -61,7 +61,7 @@ seed := compose + " -f compose/compose.seed.yaml"
 # Site data in browser storage is kept per base path, and a site with lucene.fixed offers only
 # Jena-Lucene search whatever source the browser stored. The SPARQL popover shows a string
 # argument that holds JSON, such as a facet list or a CQL2 filter, laid out and highlighted.
-wrybill_rev := "d136127c9e304d358b98f3c63d95d277b983966f"
+wrybill_rev := "6fb5e02a932db9becae0e5b8227e1ddda7299406"
 # sqlib's runtime packages, @sparql-query-lib/runtime and runtime-oxigraph, which wrybill links
 # from ../sqlib, are built from sqlib main at this commit, which has the runtime that runs a
 # library's exported updates (sqlib#232) and reads format-version-2 bundles. They are not on npm
@@ -79,7 +79,7 @@ sqlib_src := env("SQLIB_DIR", "https://github.com/recalcitrantsupplant/sqlib.git
 dre_rev := "1e8f3cb2678a60884d87d5341188dc4ce7aee166"
 dre_src := "https://github.com/Kurrawong/disaster-resilience-explorer.git"
 build := justfile_directory() / ".build"
-# The path the site is served under: / for the compose stack, /jena-lucene-demo/ on GitHub Pages
+# The path the site is served under: / for the compose stack, /faceted-search-for-apache-jena-demo/ on GitHub Pages
 # (pages/). wrybill and sqlib's web UI are rebuilt when it changes; each build's .base records it.
 export SITE_BASE := env("SITE_BASE", "/")
 

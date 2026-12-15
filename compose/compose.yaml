@@ -1,4 +1,4 @@
-# The read-only example of the Kurrawong/jena fork: the fork's demo image serving the
+# The read-only example of the Kurrawong/faceted-search-for-apache-jena fork: the fork's demo image serving the
 # birds dataset, sqlib, and Caddy in front of both. It runs locally with `docker compose up` from
 # this directory, and on a host that serves the site.
 #

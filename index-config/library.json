@@ -2,7 +2,7 @@
   "library": {
     "name": "Index definition builder",
     "slug": "index-config",
-    "description": "Builds and checks a text:TextIndexShacl index definition for the Kurrawong/jena fork, and exports it as assembler RDF."
+    "description": "Builds and checks a text:TextIndexShacl index definition for the Kurrawong/faceted-search-for-apache-jena fork, and exports it as assembler RDF."
   },
   "backend": {
     "name": "Index definitions",
@@ -746,215 +746,215 @@
     "rules": {
       "check-analyzer-type-unknown": {
         "part": "field",
-        "description": "idx:analyzer, idx:queryAnalyzer or idx:normalizer names a resource with no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/jena fork."
+        "description": "idx:analyzer, idx:queryAnalyzer or idx:normalizer names a resource with no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-column-field-missing": {
         "part": "occurrence",
-        "description": "An idx:column has no idx:field. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/jena fork."
+        "description": "An idx:column has no idx:field. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-column-field-type": {
         "part": "occurrence",
-        "description": "An idx:column binds an idx:TemporalField or idx:LatLonField. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/jena fork."
+        "description": "An idx:column binds an idx:TemporalField or idx:LatLonField. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-column-name-or-index": {
         "part": "occurrence",
-        "description": "An idx:column has both or neither of idx:columnName and idx:columnIndex. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/jena fork."
+        "description": "An idx:column has both or neither of idx:columnName and idx:columnIndex. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-column-path-or-self": {
         "part": "occurrence",
-        "description": "An idx:column carries sh:path, idx:path or idx:self. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/jena fork."
+        "description": "An idx:column carries sh:path, idx:path or idx:self. Enforced at load by ShaclIndexAssembler.parseColumnBinding in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-directory-missing": {
         "part": "index",
-        "description": "The index has no text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork."
+        "description": "The index has no text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-directory-repeated": {
         "part": "index",
-        "description": "The index has more than one text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork."
+        "description": "The index has more than one text:directory. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-doc-id-field-differs": {
         "part": "shape",
-        "description": "Two shapes of one index have different idx:docIdField values (default \"uri\"). Enforced at load by ShaclIndexMapping.validateDocIdFieldUniformity in the Kurrawong/jena fork."
+        "description": "Two shapes of one index have different idx:docIdField values (default \"uri\"). Enforced at load by ShaclIndexMapping.validateDocIdFieldUniformity in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-external-columns-missing": {
         "part": "shape",
-        "description": "idx:externalSource has no idx:column. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/jena fork."
+        "description": "idx:externalSource has no idx:column. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-external-format-invalid": {
         "part": "shape",
-        "description": "idx:externalSource has no idx:format, or one other than idx:CsvFile and idx:TsvFile. Enforced at load by ShaclIndexAssembler.parseExternalFormat in the Kurrawong/jena fork."
+        "description": "idx:externalSource has no idx:format, or one other than idx:CsvFile and idx:TsvFile. Enforced at load by ShaclIndexAssembler.parseExternalFormat in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-external-location-missing": {
         "part": "shape",
-        "description": "idx:externalSource has no idx:location. Enforced at load by ShaclIndexAssembler.parseExternalSource in the Kurrawong/jena fork."
+        "description": "idx:externalSource has no idx:location. Enforced at load by ShaclIndexAssembler.parseExternalSource in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-external-nested-name-missing": {
         "part": "shape",
-        "description": "An idx:nested block with idx:externalSource has no idx:nestedName. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/jena fork."
+        "description": "An idx:nested block with idx:externalSource has no idx:nestedName. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-external-subject-column-missing": {
         "part": "shape",
-        "description": "idx:externalSource has no idx:subjectColumn, or with idx:headerless true no idx:subjectColumnIndex. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/jena fork."
+        "description": "idx:externalSource has no idx:subjectColumn, or with idx:headerless true no idx:subjectColumnIndex. Enforced at load by ShaclIndexMapping (ExternalSourceDef.validate) in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-external-with-property": {
         "part": "shape",
-        "description": "An idx:nested block has both idx:externalSource and idx:property. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/jena fork."
+        "description": "An idx:nested block has both idx:externalSource and idx:property. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-field-has-occurrence-data": {
         "part": "field",
-        "description": "A field carries sh:path, idx:path, sh:class, sh:nodeKind, sh:datatype or idx:field. Enforced at load by ShaclIndexAssembler.rejectOccurrencePropertiesOnCanonicalField in the Kurrawong/jena fork."
+        "description": "A field carries sh:path, idx:path, sh:class, sh:nodeKind, sh:datatype or idx:field. Enforced at load by ShaclIndexAssembler.rejectOccurrencePropertiesOnCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-field-name-missing": {
         "part": "field",
-        "description": "A bound field has no idx:fieldName. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/jena fork."
+        "description": "A bound field has no idx:fieldName. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-field-name-shared": {
         "part": "field",
-        "description": "One idx:fieldName is claimed by two field IRIs in one index. Enforced at load by ShaclIndexMapping.validateFieldNameUniqueness in the Kurrawong/jena fork."
+        "description": "One idx:fieldName is claimed by two field IRIs in one index. Enforced at load by ShaclIndexMapping.validateFieldNameUniqueness in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-field-type-unknown": {
         "part": "field",
-        "description": "idx:fieldType is not one of the field types. Enforced at load by ShaclIndexAssembler.parseFieldType in the Kurrawong/jena fork."
+        "description": "idx:fieldType is not one of the field types. Enforced at load by ShaclIndexAssembler.parseFieldType in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-hierarchy-level-unknown": {
         "part": "shape",
-        "description": "A facet hierarchy level is not the IRI of a field bound in the same scope: the shape for a shape's hierarchy, the block for an idx:nested hierarchy. A field reached only through a sh:node step is reported too. Enforced at load by ShaclIndexAssembler.parseHierarchies, ShaclIndexMapping.validateHierarchyScope in the Kurrawong/jena fork."
+        "description": "A facet hierarchy level is not the IRI of a field bound in the same scope: the shape for a shape's hierarchy, the block for an idx:nested hierarchy. A field reached only through a sh:node step is reported too. Enforced at load by ShaclIndexAssembler.parseHierarchies, ShaclIndexMapping.validateHierarchyScope in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-hierarchy-not-list": {
         "part": "shape",
-        "description": "idx:facetHierarchy, or the idx:levels it names, is a literal. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/jena fork."
+        "description": "idx:facetHierarchy, or the idx:levels it names, is a literal. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-hierarchy-too-short": {
         "part": "shape",
-        "description": "A facet hierarchy has fewer than two levels. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/jena fork."
+        "description": "A facet hierarchy has fewer than two levels. Enforced at load by ShaclIndexAssembler.parseHierarchies in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-index-analyzer-not-resource": {
         "part": "index",
-        "description": "text:analyzer or text:queryAnalyzer on the index is a literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork."
+        "description": "text:analyzer or text:queryAnalyzer on the index is a literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-index-analyzer-type-unknown": {
         "part": "index",
-        "description": "text:analyzer or text:queryAnalyzer on the index has no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/jena fork."
+        "description": "text:analyzer or text:queryAnalyzer on the index has no analyzer class. Enforced at load by the Jena assembler, opening the analyzer in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-index-id-repeated": {
         "part": "index",
-        "description": "Two indexes have the same text:indexId. One dataset cannot hold both. Enforced at load by TextDatasetAssembler in the Kurrawong/jena fork."
+        "description": "Two indexes have the same text:indexId. One dataset cannot hold both. Enforced at load by TextDatasetAssembler in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-index-setting-not-boolean": {
         "part": "index",
-        "description": "text:splitOnWhitespace, text:autoGeneratePhraseQueries or text:exposeConfig is not an xsd:boolean, or text:storeValues is not a literal. Enforced at load by ShaclTextIndexAssembler.booleanSetting in the Kurrawong/jena fork."
+        "description": "text:splitOnWhitespace, text:autoGeneratePhraseQueries or text:exposeConfig is not an xsd:boolean, or text:storeValues is not a literal. Enforced at load by ShaclTextIndexAssembler.booleanSetting in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-join-path-unsupported": {
         "part": "shape",
-        "description": "idx:joinPath uses an alternative, a repeated path, or an inverse of something other than a predicate. Enforced at load by ShaclIndexAssembler.collectJoinSteps in the Kurrawong/jena fork."
+        "description": "idx:joinPath uses an alternative, a repeated path, or an inverse of something other than a predicate. Enforced at load by ShaclIndexAssembler.collectJoinSteps in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-legacy-shape-field": {
         "part": "shape",
-        "description": "The shape carries idx:field, the old form of binding a field. Enforced at load by ShaclIndexAssembler.rejectLegacyShapeFieldList in the Kurrawong/jena fork."
+        "description": "The shape carries idx:field, the old form of binding a field. Enforced at load by ShaclIndexAssembler.rejectLegacyShapeFieldList in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-localized-language-not-string": {
         "part": "field",
-        "description": "text:language on a field's analyzer is not a literal. Enforced at load by LocalizedAnalyzerAssembler.open in the Kurrawong/jena fork."
+        "description": "text:language on a field's analyzer is not a literal. Enforced at load by LocalizedAnalyzerAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-max-facet-hits-not-integer": {
         "part": "index",
-        "description": "text:maxFacetHits is not an integer literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork."
+        "description": "text:maxFacetHits is not an integer literal. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-n-gram-setting-not-integer": {
         "part": "field",
-        "description": "text:minGram or text:maxGram on a field's analyzer is not an integer literal. Enforced at load by EdgeNGramAnalyzerAssembler.open in the Kurrawong/jena fork."
+        "description": "text:minGram or text:maxGram on a field's analyzer is not an integer literal. Enforced at load by EdgeNGramAnalyzerAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-nested-not-resource": {
         "part": "shape",
-        "description": "idx:nested is a literal. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/jena fork."
+        "description": "idx:nested is a literal. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-nested-property-missing": {
         "part": "shape",
-        "description": "An idx:nested block with idx:joinPath has no idx:property. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/jena fork."
+        "description": "An idx:nested block with idx:joinPath has no idx:property. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-nested-source-missing": {
         "part": "shape",
-        "description": "An idx:nested block has neither idx:joinPath nor idx:externalSource. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/jena fork."
+        "description": "An idx:nested block has neither idx:joinPath nor idx:externalSource. Enforced at load by ShaclIndexAssembler.parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-nested-source-repeated": {
         "part": "shape",
-        "description": "An idx:nested block has both idx:joinPath and idx:externalSource. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/jena fork."
+        "description": "An idx:nested block has both idx:joinPath and idx:externalSource. Enforced at load by ShaclIndexAssembler.parseExternalNestedDef in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-normalizer-not-keyword": {
         "part": "field",
-        "description": "idx:normalizer is set on a field that is not idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/jena fork."
+        "description": "idx:normalizer is set on a field that is not idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-normalizer-not-resource": {
         "part": "field",
-        "description": "idx:normalizer on a keyword field is a literal. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/jena fork."
+        "description": "idx:normalizer on a keyword field is a literal. Enforced at load by ShaclIndexAssembler.parseCanonicalField in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-occurrence-constraint-rejected": {
         "part": "occurrence",
-        "description": "An occurrence carries a SHACL constraint that has no meaning for one value. Enforced at load by ShaclConstraints.valueCondition in the Kurrawong/jena fork."
+        "description": "An occurrence carries a SHACL constraint that has no meaning for one value. Enforced at load by ShaclConstraints.valueCondition in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-occurrence-field-missing": {
         "part": "occurrence",
-        "description": "An occurrence has no idx:field and is not a sh:node step. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork."
+        "description": "An occurrence has no idx:field and is not a sh:node step. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-occurrence-has-field-data": {
         "part": "occurrence",
-        "description": "An occurrence carries a property that belongs on the field, or idx:path. Enforced at load by ShaclIndexAssembler.rejectCanonicalFieldPropertiesOnOccurrence in the Kurrawong/jena fork."
+        "description": "An occurrence carries a property that belongs on the field, or idx:path. Enforced at load by ShaclIndexAssembler.rejectCanonicalFieldPropertiesOnOccurrence in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-occurrence-not-resource": {
         "part": "occurrence",
-        "description": "sh:property or idx:property is a literal. Enforced at load by ShaclIndexAssembler.parseRootOccurrences, parseNestedDefs in the Kurrawong/jena fork."
+        "description": "sh:property or idx:property is a literal. Enforced at load by ShaclIndexAssembler.parseRootOccurrences, parseNestedDefs in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-path-and-self": {
         "part": "occurrence",
-        "description": "An occurrence has both sh:path and idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork."
+        "description": "An occurrence has both sh:path and idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-path-missing": {
         "part": "occurrence",
-        "description": "An occurrence has neither sh:path nor idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork."
+        "description": "An occurrence has neither sh:path nor idx:self. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-path-unsupported": {
         "part": "occurrence",
-        "description": "sh:path uses sh:zeroOrMorePath, sh:oneOrMorePath or sh:zeroOrOnePath. Enforced at load by ShaclIndexAssembler.parseShaclPath in the Kurrawong/jena fork."
+        "description": "sh:path uses sh:zeroOrMorePath, sh:oneOrMorePath or sh:zeroOrOnePath. Enforced at load by ShaclIndexAssembler.parseShaclPath in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-phrase-queries-need-whitespace-split": {
         "part": "index",
-        "description": "text:splitOnWhitespace is false while text:autoGeneratePhraseQueries is true, its default. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/jena fork."
+        "description": "text:splitOnWhitespace is false while text:autoGeneratePhraseQueries is true, its default. Enforced at load by ShaclTextIndexAssembler.open in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-self-field-type": {
         "part": "occurrence",
-        "description": "A field fed by idx:self is not idx:TextField or idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/jena fork."
+        "description": "A field fed by idx:self is not idx:TextField or idx:KeywordField. Enforced at load by ShaclIndexAssembler.parseOccurrence in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-self-not-true": {
         "part": "occurrence",
-        "description": "idx:self is anything other than true. Enforced at load by ShaclIndexAssembler.isSelfBound in the Kurrawong/jena fork."
+        "description": "idx:self is anything other than true. Enforced at load by ShaclIndexAssembler.isSelfBound in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-shape-empty": {
         "part": "shape",
-        "description": "The shape has no sh:property and no idx:nested. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/jena fork."
+        "description": "The shape has no sh:property and no idx:nested. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-shape-not-resource": {
         "part": "shape",
-        "description": "A text:shapes item is a literal. Enforced at load by ShaclIndexAssembler.parseShapes in the Kurrawong/jena fork."
+        "description": "A text:shapes item is a literal. Enforced at load by ShaclIndexAssembler.parseShapes in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-shapes-empty": {
         "part": "index",
-        "description": "text:shapes is missing or an empty list. Enforced at load by ShaclTextIndexAssembler.open, ShaclIndexAssembler.parseShapes in the Kurrawong/jena fork."
+        "description": "text:shapes is missing or an empty list. Enforced at load by ShaclTextIndexAssembler.open, ShaclIndexAssembler.parseShapes in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-step-constraint": {
         "part": "occurrence",
-        "description": "A sh:node step carries a SHACL constraint other than sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/jena fork."
+        "description": "A sh:node step carries a SHACL constraint other than sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-step-has-self": {
         "part": "occurrence",
-        "description": "A sh:node step carries idx:self. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/jena fork."
+        "description": "A sh:node step carries idx:self. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-step-node-not-single": {
         "part": "occurrence",
-        "description": "A sh:node step has more than one sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/jena fork."
+        "description": "A sh:node step has more than one sh:node. Enforced at load by ShaclIndexAssembler.parseStep in the Kurrawong/faceted-search-for-apache-jena fork."
       },
       "check-target-class-missing": {
         "part": "shape",
-        "description": "The shape has no sh:targetClass. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/jena fork."
+        "description": "The shape has no sh:targetClass. Enforced at load by ShaclIndexAssembler.parseProfile in the Kurrawong/faceted-search-for-apache-jena fork."
       }
     }
   }

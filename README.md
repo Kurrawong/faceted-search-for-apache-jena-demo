@@ -1,6 +1,6 @@
-# jena-lucene-demo
+# faceted-search-for-apache-jena-demo
 
-Demonstrations of the SHACL entity indexing and faceted search in [Kurrawong/jena](https://github.com/Kurrawong/jena), a fork of Apache Jena. This repository depends on the fork's published Docker images. The fork does not depend on this repository.
+Demonstrations of the SHACL entity indexing and faceted search in [Kurrawong/faceted-search-for-apache-jena](https://github.com/Kurrawong/faceted-search-for-apache-jena), a fork of Apache Jena. This repository depends on the fork's published Docker images. The fork does not depend on this repository.
 
 ## Layout
 
@@ -22,7 +22,7 @@ Each directory is filled by its own piece of work and may still be empty.
 
 ## The hosted site
 
-https://kurrawong.github.io/jena-lucene-demo/ is this site on GitHub Pages. A push to `main` builds it with `SITE_BASE=/jena-lucene-demo/` and deploys it ([.github/workflows/pages.yml](.github/workflows/pages.yml)). Its queries go to a read-only Fuseki and sqlib hosted on Azure Container Apps, named by the repository variables `FUSEKI_URL` and `SQLIB_URL`. Pages has no server routes, so `404.html` loads the app for each page's path, and its first script sends the old addresses and `/fuseki/` on and loads sqlib's web UI for paths under `/sqlib-ui/` ([pages/configure.py](pages/configure.py)).
+https://kurrawong.github.io/faceted-search-for-apache-jena-demo/ is this site on GitHub Pages. A push to `main` builds it with `SITE_BASE=/faceted-search-for-apache-jena-demo/` and deploys it ([.github/workflows/pages.yml](.github/workflows/pages.yml)). Its queries go to a read-only Fuseki and sqlib hosted on Azure Container Apps, named by the repository variables `FUSEKI_URL` and `SQLIB_URL`. Pages has no server routes, so `404.html` loads the app for each page's path, and its first script sends the old addresses and `/fuseki/` on and loads sqlib's web UI for paths under `/sqlib-ui/` ([pages/configure.py](pages/configure.py)).
 
 ## Run the example locally
 

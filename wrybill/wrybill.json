@@ -10,7 +10,7 @@
   ],
   "sqlib": "/sqlib",
   "site": {
-    "title": "Jena Faceted Search",
+    "title": "Faceted Search for Apache Jena",
     "nav": [
       {
         "label": "Home",
@@ -55,19 +55,19 @@
     "tools": []
   },
   "docs": {
-    "lucene.match": "https://github.com/Kurrawong/jena/blob/main/docs/02-sparql-api.md#lucmatch",
-    "lucene.defaultFields": "https://github.com/Kurrawong/jena/blob/main/docs/03-configuration.md#field-properties",
-    "lucene.facet.flat": "https://github.com/Kurrawong/jena/blob/main/docs/02-sparql-api.md#lucfacet",
-    "lucene.facet.range": "https://github.com/Kurrawong/jena/blob/main/docs/02-sparql-api.md#facetfields",
-    "lucene.facet.hierarchy": "https://github.com/Kurrawong/jena/blob/main/docs/03-configuration.md#naming-a-facet-hierarchy",
-    "lucene.sort": "https://github.com/Kurrawong/jena/blob/main/docs/02-sparql-api.md#sort-specs",
-    "lucene.paging": "https://github.com/Kurrawong/jena/blob/main/docs/02-sparql-api.md#paging",
+    "lucene.match": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#lucmatch",
+    "lucene.defaultFields": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#field-properties",
+    "lucene.facet.flat": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#lucfacet",
+    "lucene.facet.range": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#facetfields",
+    "lucene.facet.hierarchy": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#naming-a-facet-hierarchy",
+    "lucene.sort": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#sort-specs",
+    "lucene.paging": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md#paging",
     "lucene.source.query": "",
     "lucene.source.schemes": "",
-    "index.flags": "https://github.com/Kurrawong/jena/blob/main/docs/03-configuration.md#field-properties",
-    "index.analyzer": "https://github.com/Kurrawong/jena/blob/main/docs/03-configuration.md#choosing-an-analyzer-for-a-text-field",
-    "index.queryAnalyzer": "https://github.com/Kurrawong/jena/blob/main/docs/03-configuration.md#choosing-an-analyzer-for-a-text-field",
-    "index.normalizer": "https://github.com/Kurrawong/jena/blob/main/docs/03-configuration.md#field-properties",
+    "index.flags": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#field-properties",
+    "index.analyzer": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#choosing-an-analyzer-for-a-text-field",
+    "index.queryAnalyzer": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#choosing-an-analyzer-for-a-text-field",
+    "index.normalizer": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/03-configuration.md#field-properties",
     "index.overview": "/docs",
     "lucene.overview": "/docs"
   },
@@ -175,7 +175,7 @@
         "target": ".q-hits .q-tab",
         "title": "SPARQL",
         "text": "The queries that the page runs. Search SPARQL, on the right edge, holds the luc:query query; Facet SPARQL, on the left edge, holds the luc:facet query. Click a tab to open it.",
-        "doc": "https://github.com/Kurrawong/jena/blob/main/docs/02-sparql-api.md"
+        "doc": "https://github.com/Kurrawong/faceted-search-for-apache-jena/blob/main/docs/02-sparql-api.md"
       },
       {
         "target": ".l-mode",
