@@ -74,9 +74,9 @@ sqlib_ui_rev := "d04ca2550ce1bf8dd894dd820ed73d43516f8600"
 # checkout (WRYBILL_DIR, SQLIB_DIR) that has the commit.
 wrybill_src := env("WRYBILL_DIR", "https://github.com/Kurrawong/wrybill.git")
 sqlib_src := env("SQLIB_DIR", "https://github.com/recalcitrantsupplant/sqlib.git")
-# disaster-resilience-explorer at the commit that holds the 2026-12-15 benchmark's queries and
-# measured calls (benchmarks/qlever-2026-12-15.md), for `bench-libraries`.
-dre_rev := "1e8f3cb2678a60884d87d5341188dc4ce7aee166"
+# disaster-resilience-explorer at the commit that holds the 2026-12-16 benchmark's queries and
+# measured calls (benchmarks/qlever-2026-12-16.md), for `bench-libraries`.
+dre_rev := "9126d80d683a909c15fed8207b1b24f5c4e6931b"
 dre_src := "https://github.com/Kurrawong/disaster-resilience-explorer.git"
 build := justfile_directory() / ".build"
 # The path the site is served under: / for the compose stack, /faceted-search-for-apache-jena-demo/ on GitHub Pages
@@ -216,7 +216,7 @@ mcp-app-kit:
     cp "{{build}}/sqlib-kit/packages/mcp-app/src/kit/bridge.js" "{{build}}/sqlib-kit/packages/mcp-app/src/kit/base.css" "$out/"
     echo "{{sqlib_runtime_rev}}" > "$out/.rev"
 
-# Load the queries of the Fuseki and QLever benchmark of 2026-12-15 into the sqlib at SQLIB, each
+# Load the queries of the Fuseki and QLever benchmark of 2026-12-16 into the sqlib at SQLIB, each
 # with one measured call's arguments as its browser default (benchmarks/sqlib/load.mjs). The
 # queries and calls come from disaster-resilience-explorer at dre_rev.
 bench-libraries sqlib:
