@@ -52,7 +52,7 @@ The site is one website with one header on every page:
 | SPARQL query | http://localhost:8180/birds/sparql |
 | sqlib API, and MCP at `/sqlib/mcp/luc` (search and index design) and `/sqlib/mcp/luc-raw` (example queries) | http://localhost:8180/sqlib/ |
 
-Each page's path names it, and its state, such as a query's arguments, the search text and filters, the scheme in Reference data or the index being configured, is in the address, so back, reload and a copied link return to it. The fork's search app (`/demo`) is not served, and `/start/` redirects to `/`. wrybill's [docs/site.md](https://github.com/recalcitrantsupplant/wrybill/blob/main/docs/site.md) describes the site settings in [wrybill/wrybill.json](wrybill/wrybill.json).
+Each page's path names it, and its state, such as a query's arguments, the search text and filters, the scheme in Reference data or the index being configured, is in the address, so back, reload and a copied link return to it. The fork's search app (`/demo`) is not served, and `/start/` redirects to `/`. wrybill's [docs/site.md](https://github.com/Kurrawong/wrybill/blob/main/docs/site.md) describes the site settings in [wrybill/wrybill.json](wrybill/wrybill.json).
 
 | Command | Does |
 | --- | --- |
