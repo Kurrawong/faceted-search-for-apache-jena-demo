@@ -61,7 +61,7 @@ seed := compose + " -f compose/compose.seed.yaml"
 # Site data in browser storage is kept per base path, and a site with lucene.fixed offers only
 # Jena-Lucene search whatever source the browser stored. The SPARQL popover shows a string
 # argument that holds JSON, such as a facet list or a CQL2 filter, laid out and highlighted.
-wrybill_rev := "6fb5e02a932db9becae0e5b8227e1ddda7299406"
+wrybill_rev := "334a01dabaa8d9e35197c3ffcefd8edb168c009b"
 # sqlib's runtime packages, @sparql-query-lib/runtime and runtime-oxigraph, which wrybill links
 # from ../sqlib, are built from sqlib main at this commit, which has the runtime that runs a
 # library's exported updates (sqlib#232) and reads format-version-2 bundles. They are not on npm
